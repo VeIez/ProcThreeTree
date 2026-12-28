@@ -4,5 +4,6 @@ dist/
 .local/
 __pycache__/
 ukko-trees/
+ukko-forest/
 ukko-trees-unreal/
 
