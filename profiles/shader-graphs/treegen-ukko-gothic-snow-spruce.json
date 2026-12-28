@@ -1,0 +1,427 @@
+{
+  "version": 1,
+  "name": "Ukko Gothic Snow Spruce",
+  "leaf": [
+    {
+      "id": "base",
+      "type": "texture",
+      "inputs": {},
+      "params": {}
+    },
+    {
+      "id": "tone",
+      "type": "luma",
+      "inputs": {
+        "color": "base"
+      },
+      "params": {}
+    },
+    {
+      "id": "steps",
+      "type": "bands",
+      "inputs": {
+        "x": "tone"
+      },
+      "params": {
+        "steps": 4
+      }
+    },
+    {
+      "id": "paint",
+      "type": "ramp",
+      "inputs": {
+        "x": "steps"
+      },
+      "params": {
+        "shadows": "#cce0ec",
+        "midtones": "#eaf4fa",
+        "lights": "#ffffff",
+        "midpoint": 0.5
+      }
+    },
+    {
+      "id": "edge",
+      "type": "edge",
+      "inputs": {},
+      "params": {
+        "pixels": 1
+      }
+    },
+    {
+      "id": "line",
+      "type": "color",
+      "inputs": {},
+      "params": {
+        "color": "#2a4152"
+      }
+    },
+    {
+      "id": "ink",
+      "type": "mix",
+      "inputs": {
+        "a": "paint",
+        "b": "line",
+        "mask": "edge"
+      },
+      "params": {
+        "amount": 0.25
+      }
+    },
+    {
+      "id": "finish",
+      "type": "value",
+      "inputs": {},
+      "params": {
+        "value": 0.78
+      }
+    },
+    {
+      "id": "depth",
+      "type": "value",
+      "inputs": {},
+      "params": {
+        "value": 0.45
+      }
+    },
+    {
+      "id": "out",
+      "type": "surface",
+      "inputs": {
+        "albedo": "ink",
+        "roughness": "finish",
+        "relief": "depth"
+      },
+      "params": {}
+    }
+  ],
+  "bark": [
+    {
+      "id": "base",
+      "type": "texture",
+      "inputs": {},
+      "params": {}
+    },
+    {
+      "id": "tone",
+      "type": "luma",
+      "inputs": {
+        "color": "base"
+      },
+      "params": {}
+    },
+    {
+      "id": "steps",
+      "type": "bands",
+      "inputs": {
+        "x": "tone"
+      },
+      "params": {
+        "steps": 4
+      }
+    },
+    {
+      "id": "paint",
+      "type": "ramp",
+      "inputs": {
+        "x": "steps"
+      },
+      "params": {
+        "shadows": "#4d5466",
+        "midtones": "#9ca6ba",
+        "lights": "#edf3fa",
+        "midpoint": 0.5
+      }
+    },
+    {
+      "id": "grain",
+      "type": "grain",
+      "inputs": {},
+      "params": {}
+    },
+    {
+      "id": "plates",
+      "type": "range",
+      "inputs": {
+        "x": "grain"
+      },
+      "params": {
+        "low": 0.2,
+        "high": 0.75
+      }
+    },
+    {
+      "id": "occlusion",
+      "type": "occlusion",
+      "inputs": {},
+      "params": {}
+    },
+    {
+      "id": "cavity",
+      "type": "scale",
+      "inputs": {
+        "x": "plates"
+      },
+      "params": {
+        "scale": 0.4,
+        "bias": 0.6
+      }
+    },
+    {
+      "id": "ambient",
+      "type": "multiply",
+      "inputs": {
+        "a": "occlusion",
+        "b": "cavity"
+      },
+      "params": {}
+    },
+    {
+      "id": "finish",
+      "type": "value",
+      "inputs": {},
+      "params": {
+        "value": 0.84
+      }
+    },
+    {
+      "id": "depth",
+      "type": "value",
+      "inputs": {},
+      "params": {
+        "value": 1.35
+      }
+    },
+    {
+      "id": "out",
+      "type": "surface",
+      "inputs": {
+        "albedo": "paint",
+        "ao": "ambient",
+        "roughness": "finish",
+        "relief": "depth"
+      },
+      "params": {}
+    }
+  ],
+  "vertex": [
+    {
+      "id": "canopy",
+      "type": "canopy",
+      "inputs": {},
+      "params": {
+        "radius": 0.05,
+        "azimuth": -35,
+        "elevation": 89,
+        "shade": 0.5,
+        "grouping": 0.88
+      }
+    },
+    {
+      "id": "leafBands",
+      "type": "bands",
+      "inputs": {
+        "x": "canopy"
+      },
+      "params": {
+        "steps": 4
+      }
+    },
+    {
+      "id": "leafBase",
+      "type": "ramp",
+      "inputs": {
+        "x": "leafBands"
+      },
+      "params": {
+        "shadows": "#162d3a",
+        "midtones": "#295361",
+        "lights": "#5e8999",
+        "midpoint": 0.5
+      }
+    },
+    {
+      "id": "leafSnowRaw",
+      "type": "range",
+      "inputs": {
+        "x": "canopy"
+      },
+      "params": {
+        "low": 0.37,
+        "high": 0.62
+      }
+    },
+    {
+      "id": "leafSnowMask",
+      "type": "bands",
+      "inputs": {
+        "x": "leafSnowRaw"
+      },
+      "params": {
+        "steps": 3
+      }
+    },
+    {
+      "id": "snowCol",
+      "type": "color",
+      "inputs": {},
+      "params": {
+        "color": "#eef7ff"
+      }
+    },
+    {
+      "id": "leafCol",
+      "type": "mix",
+      "inputs": {
+        "a": "leafBase",
+        "b": "snowCol",
+        "mask": "leafSnowMask"
+      },
+      "params": {
+        "amount": 0.95
+      }
+    },
+    {
+      "id": "barkLight",
+      "type": "light",
+      "inputs": {},
+      "params": {
+        "azimuth": -35,
+        "elevation": 55
+      }
+    },
+    {
+      "id": "barkBands",
+      "type": "bands",
+      "inputs": {
+        "x": "barkLight"
+      },
+      "params": {
+        "steps": 3
+      }
+    },
+    {
+      "id": "barkBase",
+      "type": "ramp",
+      "inputs": {
+        "x": "barkBands"
+      },
+      "params": {
+        "shadows": "#25232e",
+        "midtones": "#474757",
+        "lights": "#798196",
+        "midpoint": 0.5
+      }
+    },
+    {
+      "id": "up",
+      "type": "normalY",
+      "inputs": {},
+      "params": {}
+    },
+    {
+      "id": "upMask",
+      "type": "range",
+      "inputs": {
+        "x": "up"
+      },
+      "params": {
+        "low": 0.35,
+        "high": 0.75
+      }
+    },
+    {
+      "id": "barkSnowMask",
+      "type": "bands",
+      "inputs": {
+        "x": "upMask"
+      },
+      "params": {
+        "steps": 3
+      }
+    },
+    {
+      "id": "barkSnowCol",
+      "type": "color",
+      "inputs": {},
+      "params": {
+        "color": "#e8f3ff"
+      }
+    },
+    {
+      "id": "barkCol",
+      "type": "mix",
+      "inputs": {
+        "a": "barkBase",
+        "b": "barkSnowCol",
+        "mask": "barkSnowMask"
+      },
+      "params": {
+        "amount": 0.85
+      }
+    },
+    {
+      "id": "isLeaf",
+      "type": "foliage",
+      "inputs": {},
+      "params": {}
+    },
+    {
+      "id": "pigment",
+      "type": "mix",
+      "inputs": {
+        "a": "barkCol",
+        "b": "leafCol",
+        "mask": "isLeaf"
+      },
+      "params": {
+        "amount": 1
+      }
+    },
+    {
+      "id": "tintLin",
+      "type": "linear",
+      "inputs": {
+        "color": "pigment"
+      },
+      "params": {}
+    },
+    {
+      "id": "bend",
+      "type": "value",
+      "inputs": {},
+      "params": {
+        "value": 0.03
+      }
+    },
+    {
+      "id": "twist",
+      "type": "value",
+      "inputs": {},
+      "params": {
+        "value": 0.06
+      }
+    },
+    {
+      "id": "blade",
+      "type": "value",
+      "inputs": {},
+      "params": {
+        "value": 1.3
+      }
+    },
+    {
+      "id": "out",
+      "type": "vertex",
+      "inputs": {
+        "tint": "tintLin",
+        "bend": "bend",
+        "twist": "twist",
+        "blade": "blade"
+      },
+      "params": {}
+    }
+  ],
+  "output": {
+    "unlit": false
+  }
+}
